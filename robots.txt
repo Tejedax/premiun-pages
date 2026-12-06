@@ -1,4 +1,5 @@
-# robots.txt de Premiun Pages [PENDIENTE: URL de GitHub Pages]
+# robots.txt de Premiun Pages
+# Publicado en https://tejedax.github.io/premiun-pages/
 User-agent: *
 Allow: /
 
@@ -10,4 +11,4 @@ Disallow: /*gracias.html
 # Carpeta de build (fuentes originales y plantillas): no es contenido
 Disallow: /*herramientas/
 
-Sitemap: https://premiunpages.com/sitemap.xml
+Sitemap: https://tejedax.github.io/premiun-pages/sitemap.xml

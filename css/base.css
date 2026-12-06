@@ -1,0 +1,150 @@
+/* ============================================================
+   base.css — Reset mínimo, tipografía global y utilidades base
+   ============================================================ */
+
+/* Reinicio ligero (no elimina nada que el navegador necesite) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  /* Desplazamiento suave al pulsar enlaces ancla (navegación de una
+     sola página). Con prefers-reduced-motion lo anula el bloque
+     @media de más abajo (scroll-behavior: auto). */
+  scroll-behavior: smooth;
+  /* La compensación del header fijo NO se hace aquí con
+     scroll-padding-top: se aplica scroll-margin-top sobre cada
+     destino (layout.css). Si coexistieran, ambas propiedades se
+     SUMARían y el salto quedaría doble de largo. */
+}
+
+body {
+  font-family: var(--fuente-texto);
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  line-height: var(--interlineado);
+  font-size: var(--texto-base);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Texto al 200 %: las palabras largas (correos, nombres de
+     proyectos) pueden partirse antes que desbordar su caja, y su
+     ancho mínimo intrínseco se reduce (clave para que las rejillas
+     no se estiren). WCAG 1.4.4 sin pérdida de contenido. */
+  overflow-wrap: anywhere;
+}
+
+/* El <main> recibe foco al usar el enlace "Saltar al contenido"
+   (tabindex="-1"): no es interactivo, así que no se dibuja anillo. */
+main:focus {
+  outline: none;
+}
+
+/* Imágenes y medios: nunca desbordan su contenedor */
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Jerarquía de encabezados: Sora (familia de títulos) */
+h1, h2, h3, h4 {
+  font-family: var(--fuente-titulo);
+  line-height: var(--interlineado-titulo);
+  font-weight: 700;
+  color: var(--color-primario);
+  text-wrap: balance;
+}
+
+/* Escala tipográfica fluida desde variables.css */
+h1 { font-size: var(--texto-3xl); }
+h2 { font-size: var(--texto-2xl); }
+h3 { font-size: var(--texto-xl); }
+h4 { font-size: var(--texto-lg); }
+
+p {
+  max-width: var(--ancho-linea);    /* Línea legible, ni muy larga ni muy corta */
+}
+
+a {
+  color: var(--color-primario-claro);
+  text-underline-offset: 3px;
+  transition: color var(--transicion-rapida);
+}
+
+a:hover {
+  color: var(--color-primario-hover);
+}
+
+ul, ol {
+  padding-left: 1.25rem;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Foco visible y accesible para navegación por teclado (WCAG 2.4.7) */
+:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+  border-radius: var(--radio-sm);
+}
+
+/* Respeto por usuarios con preferencia de movimiento reducido (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Enlace de accesibilidad: aparece solo al recibir foco.
+   position: fixed (no absolute): si la página está desplazada,
+   sigue apareciendo arriba al enfocarlo con Tab. */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: var(--z-skip);
+  background: var(--color-boton-primario);
+  color: var(--color-boton-texto);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 var(--radio) var(--radio);
+  text-decoration: none;
+  font-weight: 600;
+  transition: top var(--transicion);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Texto disponible solo para lectores de pantalla (WCAG 1.1.1):
+   mantiene el anuncio por role="status" sin ocupar espacio visible */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

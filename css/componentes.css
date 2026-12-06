@@ -1,0 +1,1355 @@
+/* ============================================================
+   componentes.css — Botones, tarjetas, formularios, acordeón,
+   modal y resto de piezas visuales.
+   Todos los valores salen de variables.css (modo claro/oscuro).
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   BOTONES
+   ------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: 44px; /* objetivo táctil mínimo (WCAG 2.5.5) */
+  padding: 0.8em 1.6em;
+  border: 2px solid transparent;
+  border-radius: var(--radio-pill);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-base);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transicion),
+    color var(--transicion),
+    border-color var(--transicion),
+    transform var(--transicion-rapida),
+    box-shadow var(--transicion);
+}
+
+/* Efecto de elevación sutil al pasar el cursor */
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-3);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: var(--sombra-1);
+}
+
+/* Primario: relleno azul de marca */
+.btn--primario {
+  background-color: var(--color-boton-primario);
+  color: var(--color-boton-texto);
+}
+
+.btn--primario:hover {
+  background-color: var(--color-boton-primario-hover);
+  color: var(--color-boton-texto);
+}
+
+/* Secundario: contorno */
+.btn--secundario {
+  background-color: transparent;
+  color: var(--color-boton-secundario-texto);
+  border-color: var(--color-boton-secundario-borde);
+}
+
+.btn--secundario:hover {
+  background-color: var(--color-boton-secundario-texto);
+  color: var(--color-fondo);
+}
+
+/* WhatsApp: relleno verde dedicado */
+.btn--whatsapp {
+  background-color: var(--color-whatsapp);
+  color: #ffffff;
+}
+
+.btn--whatsapp:hover {
+  background-color: var(--color-whatsapp-hover);
+  color: #ffffff;
+}
+
+/* Variante pequeña para la cabecera */
+.nav__cta {
+  padding: 0.5em 1.2em;
+  font-size: var(--texto-sm);
+}
+
+/* Botón flotante de WhatsApp (fijo, siempre visible) */
+.whatsapp-flotante {
+  position: fixed;
+  right: var(--esp-4);
+  bottom: calc(var(--esp-4) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-whatsapp);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: 0.85em 1.4em;
+  border-radius: var(--radio-pill);
+  background-color: var(--color-whatsapp);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: var(--texto-sm);
+  text-decoration: none;
+  box-shadow: var(--sombra-4);
+  transition:
+    background-color var(--transicion),
+    transform var(--transicion-rapida);
+}
+
+.whatsapp-flotante:hover {
+  background-color: var(--color-whatsapp-hover);
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+
+/* ------------------------------------------------------------
+   TEXTOS DE APOYO
+   ------------------------------------------------------------ */
+/* Cejilla (eyebrow) sobre los títulos de sección */
+.cejilla {
+  display: inline-block;
+  margin-bottom: var(--esp-3);
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-acento-texto);
+}
+
+/* Etiqueta de categoría en tarjetas de proyecto */
+.etiqueta {
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-acento-texto);
+}
+
+/* ------------------------------------------------------------
+   HERO (portada)
+   ------------------------------------------------------------ */
+.hero {
+  /* Degradado sutil de la marca hacia el fondo */
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 85% -10%,
+      color-mix(in srgb, var(--color-primario) 12%, transparent),
+      transparent
+    ),
+    var(--color-fondo);
+}
+
+.hero h1 {
+  max-width: 18ch;
+}
+
+/* Dos columnas en escritorio: texto + mockup. En móvil se apila. */
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-7);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .hero__grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+/* El mockup no debe ensanchar la columna de texto */
+.hero__texto {
+  min-width: 0;
+}
+
+.hero__visual {
+  min-width: 0;
+}
+
+.hero__mockup {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(var(--sombra-3));
+}
+
+/* --- Piezas del mockup: todo con tokens (hereda el rebrand) --- */
+.mockup-marco {
+  fill: var(--color-tarjeta);
+  stroke: var(--color-borde);
+  stroke-width: 2;
+}
+
+.mockup-barra {
+  fill: var(--color-fondo-suave);
+}
+
+.mockup-barra-borde {
+  fill: var(--color-fondo-suave);
+}
+
+.mockup-punto {
+  fill: var(--color-borde-fuerte);
+}
+
+.mockup-titulo {
+  fill: var(--color-primario);
+}
+
+.mockup-linea {
+  fill: var(--color-borde);
+}
+
+.mockup-cta {
+  fill: var(--color-whatsapp);
+}
+
+.mockup-cta-texto {
+  fill: #ffffff;
+}
+
+.mockup-tarjeta {
+  fill: var(--color-fondo-suave);
+  stroke: var(--color-borde);
+  stroke-width: 1.5;
+}
+
+/* Burbujas de conversación */
+.mockup-burbuja {
+  fill: var(--color-tarjeta);
+  stroke: var(--color-borde);
+  stroke-width: 1.5;
+}
+
+.mockup-burbuja--respuesta {
+  fill: var(--color-primario);
+  stroke: var(--color-primario);
+}
+
+.mockup-linea-chat {
+  fill: var(--color-borde-fuerte);
+}
+
+.mockup-linea-chat--respuesta {
+  fill: var(--color-oscuro-texto-suave);
+}
+
+.mockup-estado {
+  fill: var(--color-whatsapp);
+}
+
+.hero__subtitulo {
+  margin-top: var(--esp-4);
+  font-size: var(--texto-lg);
+  color: var(--color-texto-suave);
+}
+
+.hero__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-4);
+  margin-top: var(--esp-6);
+}
+
+/* Mobile-first: CTAs apilados a todo el ancho en móvil */
+.hero__acciones .btn {
+  width: 100%;
+}
+
+/* Micro-beneficios bajo los botones */
+.hero__datos {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  margin-top: var(--esp-6);
+  padding: 0;
+  list-style: none;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.hero__datos li {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+/* Viñeta de verificación antes de cada micro-beneficio */
+.hero__datos li::before {
+  content: "✓";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.3em;
+  height: 1.3em;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--color-whatsapp);
+  color: #ffffff;
+  font-size: 0.75em;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------
+   BARRA DE CONFIANZA (indicadores)
+   ------------------------------------------------------------ */
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: var(--esp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.indicadores strong {
+  display: block;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-2xl);
+  line-height: 1.1;
+  color: var(--color-acento);
+}
+
+.indicadores span {
+  display: block;
+  margin-top: var(--esp-1);
+  font-size: var(--texto-sm);
+  color: var(--color-oscuro-texto-suave);
+}
+
+/* ------------------------------------------------------------
+   TARJETAS (servicios y proyectos)
+   ------------------------------------------------------------ */
+.tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  padding: var(--esp-6);
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-2);
+  transition:
+    transform var(--transicion),
+    box-shadow var(--transicion),
+    border-color var(--transicion);
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-3);
+  border-color: var(--color-borde-fuerte);
+}
+
+/* Microinteracciones (Etapa 6): pulsación y foco por teclado con
+   el mismo refuerzo que hover, para que el estado sea igual con
+   ratón, dedo o teclado. */
+.tarjeta:active {
+  transform: translateY(-1px) scale(0.995);
+}
+
+.tarjeta:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-3);
+  border-color: var(--color-borde-fuerte);
+}
+
+/* Icono de servicio (SVG en línea) */
+.tarjeta__icono {
+  width: 48px;
+  height: 48px;
+  color: var(--color-primario);
+}
+
+.tarjeta h3 {
+  color: var(--color-texto);
+}
+
+/* :not([class]) evita que esta regla pise a componentes internos
+   que son <p> con clase propia (.badge, .paquete__precio, etc.) */
+.tarjeta p:not([class]) {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+/* "Para ti si:" — califica al lector y aumenta la conversión */
+.tarjeta__para {
+  margin-top: auto;
+  padding-top: var(--esp-3);
+  border-top: 1px dashed var(--color-borde);
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.tarjeta__para strong {
+  color: var(--color-texto);
+}
+
+/* Lista con viñetas de verificación */
+.lista {
+  display: grid;
+  gap: var(--esp-2);
+  padding: 0;
+  list-style: none;
+  font-size: var(--texto-sm);
+  color: var(--color-texto);
+}
+
+.lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-2);
+}
+
+.lista li::before {
+  content: "✓";
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--color-whatsapp);
+}
+
+/* --- Tarjeta de proyecto --- */
+.tarjeta--proyecto {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.proyecto__imagen {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+}
+
+/* <picture> es un contenedor transparente: sin caja propia, la imagen
+   sigue siendo hijo de flujo directo de la tarjeta. */
+.tarjeta--proyecto picture {
+  display: contents;
+}
+
+.proyecto__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  padding: var(--esp-5);
+  flex: 1;
+}
+
+.resultado {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+/* Enlace "Ver detalle" de proyecto (estilo enlace, no botón) */
+.enlace-detalle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* objetivo táctil mínimo */
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  color: var(--color-primario-claro);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color var(--transicion-rapida);
+}
+
+.enlace-detalle:hover {
+  color: var(--color-primario-hover);
+}
+
+/* Pulsación: retroalimentación inmediata al mantener pulsado */
+.enlace-detalle:active {
+  transform: translateY(1px);
+}
+
+/* --- Estado vacío del portafolio (aún sin proyectos) --- */
+.portafolio-vacio {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-3);
+  max-width: 760px;
+  margin: var(--esp-6) auto 0;
+  padding: var(--esp-7) var(--esp-5);
+  text-align: center;
+  background-color: var(--color-tarjeta);
+  border: 1px dashed var(--color-borde-fuerte);
+  border-radius: var(--radio-lg);
+}
+
+.portafolio-vacio__icono {
+  width: 56px;
+  height: 56px;
+  color: var(--color-primario-claro);
+}
+
+.portafolio-vacio p {
+  max-width: 58ch;
+  color: var(--color-texto-suave);
+}
+
+.portafolio-vacio__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--esp-3);
+  margin-top: var(--esp-2);
+}
+
+/* ------------------------------------------------------------
+   PROCESO (4 pasos)
+   ------------------------------------------------------------ */
+.proceso {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: var(--esp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+/* 4 pasos: 1 columna en móvil, 2×2 en tablet, 4 en desktop
+   (evita que el paso 4 quede huérfano en una tercera columna) */
+@media (min-width: 600px) {
+  .proceso {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 952px) {
+  .proceso {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.paso {
+  position: relative;
+  padding: var(--esp-5);
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+}
+
+.paso__numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--esp-3);
+  border-radius: 50%;
+  background-color: var(--color-acento);
+  color: var(--color-texto-sobre-acento);
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-lg);
+  font-weight: 700;
+}
+
+.paso h3 {
+  font-size: var(--texto-lg);
+  color: var(--color-texto);
+}
+
+.paso p {
+  margin-top: var(--esp-2);
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+/* ------------------------------------------------------------
+   PAQUETES (precios)
+   ------------------------------------------------------------ */
+.paquete {
+  gap: var(--esp-3);
+}
+
+.paquete--destacado {
+  border: 2px solid var(--color-acento);
+  box-shadow: var(--sombra-3);
+}
+
+/* Insignia "Más elegido" */
+.badge {
+  position: absolute;
+  top: calc(-1 * var(--esp-3));
+  left: var(--esp-5);
+  padding: 0.3em 0.9em;
+  border-radius: var(--radio-pill);
+  background-color: var(--color-acento);
+  color: var(--color-texto-sobre-acento);
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: var(--sombra-2);
+}
+
+.paquete__precio {
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-2xl);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-primario);
+}
+
+.paquete__desde {
+  display: block;
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.paquete__para {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.paquete__lista {
+  display: grid;
+  gap: var(--esp-2);
+  margin: var(--esp-2) 0 var(--esp-3);
+  padding: 0;
+  list-style: none;
+  font-size: var(--texto-sm);
+  color: var(--color-texto);
+}
+
+.paquete__lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-2);
+}
+
+.paquete__lista li::before {
+  content: "✓";
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--color-whatsapp);
+}
+
+/* Empuja el botón al fondo de la tarjeta */
+.paquete .btn {
+  margin-top: auto;
+}
+
+.paquete__nota {
+  margin-top: var(--esp-7);
+  font-size: var(--texto-sm);
+  text-align: center;
+  color: var(--color-texto-suave);
+}
+
+/* ------------------------------------------------------------
+   TESTIMONIOS
+   ------------------------------------------------------------ */
+.testimonio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+  margin: 0;
+  padding: var(--esp-6);
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-2);
+}
+
+.testimonio__cita {
+  margin: 0;
+  font-size: var(--texto-base);
+  color: var(--color-texto);
+}
+
+.testimonio__autor {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  margin-top: auto;
+}
+
+.testimonio__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--color-boton-primario);
+  color: var(--color-boton-texto);
+  font-size: var(--texto-sm);
+  font-weight: 700;
+}
+
+.testimonio__datos {
+  display: grid;
+}
+
+.testimonio__nombre {
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.testimonio__negocio {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+/* ------------------------------------------------------------
+   PREGUNTAS FRECUENTES (acordeón con <details>)
+   ------------------------------------------------------------ */
+.faq {
+  display: grid;
+  gap: var(--esp-3);
+  max-width: 52rem;
+}
+
+.faq__item {
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  transition: border-color var(--transicion);
+}
+
+.faq__item:hover {
+  border-color: var(--color-borde-fuerte);
+}
+
+.faq__item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  padding: var(--esp-4) var(--esp-5);
+  font-weight: 600;
+  color: var(--color-texto);
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--transicion-rapida);
+}
+
+/* Quita el triángulo por defecto en todos los navegadores */
+.faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__item summary::marker {
+  content: "";
+}
+
+.faq__item summary:hover {
+  color: var(--color-primario-claro);
+}
+
+/* Indicador + / − dibujado con CSS */
+.faq__item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-xl);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primario-claro);
+  transition: transform var(--transicion);
+}
+
+.faq__item[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq__item p {
+  padding: 0 var(--esp-5) var(--esp-5);
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+/* ------------------------------------------------------------
+   FORMULARIO DE CONTACTO
+   ------------------------------------------------------------ */
+.formulario {
+  display: grid;
+  gap: var(--esp-5);
+}
+
+.campo {
+  display: grid;
+  gap: var(--esp-2);
+}
+
+.campo label {
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+  width: 100%;
+  padding: 0.75em 1em;
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-base);
+  color: var(--color-texto);
+  background-color: var(--color-campo);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-sm);
+  transition:
+    border-color var(--transicion-rapida),
+    box-shadow var(--transicion-rapida);
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+  color: var(--color-texto-suave);
+  opacity: 0.8;
+}
+
+/* Estado de foco: doble indicador (borde + anillo). Con teclado
+   se añade además el anillo dorado global (:focus-visible), más
+   contrastado: WCAG 2.4.7/2.4.11 sin depender solo del matiz. */
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--color-primario-claro);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primario-claro) 30%, transparent);
+}
+
+.campo input:focus-visible,
+.campo textarea:focus-visible,
+.campo select:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 1px;
+}
+
+.campo textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.formulario__nota {
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+/* Enlaces dentro de un párrafo: caen en la excepción "inline" de
+   WCAG 2.5.5/2.5.8 (su tamaño está limitado por la línea de texto),
+   pero el padding vertical amplía el área de toque sin alterar el
+   flujo del texto. */
+.paquete__nota a,
+.formulario__nota a {
+  padding-block: 0.35em;
+}
+
+/* ------------------------------------------------------------
+   ESTADOS DEL FORMULARIO (Etapa 8)
+   ------------------------------------------------------------ */
+/* Campo inválido: borde rojo. aria-invalid es lo que leen los
+   lectores de pantalla y el color NUNCA va solo: siempre acompaña
+   el mensaje en texto (.campo__error). Va después de las reglas
+   de :focus para que el error siga visible con el campo enfocado. */
+.campo input[aria-invalid="true"],
+.campo textarea[aria-invalid="true"],
+.campo select[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.campo__error {
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+/* Casilla de consentimiento: 24×24 mínimo (WCAG 2.5.8), con toda
+   la etiqueta como área de toque; el enlace al aviso está fuera
+   de la etiqueta para no marcar la casilla al leerlo. */
+.consentimiento {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-2);
+}
+
+.consentimiento input {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+  accent-color: var(--color-primario);
+  cursor: pointer;
+}
+
+.consentimiento label {
+  font-weight: 400;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.consentimiento__enlace {
+  font-size: var(--texto-sm);
+  display: inline-block;
+  padding-block: 0.35em;
+}
+
+/* Región de estado del envío (cargando / éxito / error).
+   El color va acompañado de texto siempre (WCAG 1.4.1).
+   Vacío colapsa a cero pero SIGUE en el árbol de accesibilidad:
+   con display:none la región viva desaparece y los lectores de
+   pantalla podrían no anunciar el primer mensaje. */
+.formulario__estado {
+  padding: var(--esp-3) var(--esp-4);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  color: var(--color-texto);
+  background-color: var(--color-fondo-suave);
+  border: 1px solid var(--color-borde);
+  border-left-width: 4px;
+  border-radius: var(--radio-sm);
+}
+
+.formulario__estado:empty {
+  padding: 0;
+  border-width: 0;
+}
+
+.formulario__estado.is-cargando {
+  border-left-color: var(--color-primario-claro);
+}
+
+.formulario__estado.is-exito {
+  color: var(--color-exito);
+  background-color: color-mix(in srgb, var(--color-exito) 10%, transparent);
+  border-left-color: var(--color-exito);
+}
+
+.formulario__estado.is-error {
+  color: var(--color-error);
+  background-color: color-mix(in srgb, var(--color-error) 10%, transparent);
+  border-left-color: var(--color-error);
+}
+
+.formulario__estado a {
+  padding-block: 0.35em;
+}
+
+/* Botón durante el envío: deshabilitado (bloquea el doble clic)
+   + indicador giratorio solo si no se pide reducir movimiento. */
+.btn.is-cargando {
+  opacity: 0.75;
+  cursor: progress;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn.is-cargando::after {
+    content: "";
+    width: 0.9em;
+    height: 0.9em;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: girar-indicador 0.7s linear infinite;
+  }
+}
+
+@keyframes girar-indicador {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Bloque de datos de contacto directo */
+.datos-contacto {
+  align-self: start;
+  padding: var(--esp-6);
+  background-color: var(--color-fondo-suave);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+}
+
+.datos-contacto h3 {
+  margin-bottom: var(--esp-4);
+  color: var(--color-texto);
+}
+
+.datos-contacto dl {
+  display: grid;
+  gap: var(--esp-4);
+  margin: 0;
+}
+
+.datos-contacto dt {
+  font-size: var(--texto-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.datos-contacto dd {
+  margin: var(--esp-1) 0 0;
+  font-size: var(--texto-base);
+  color: var(--color-texto);
+}
+
+.datos-contacto a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* objetivo táctil mínimo */
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   MODAL DE PROYECTO (<dialog>)
+   ------------------------------------------------------------ */
+.modal {
+  width: min(640px, calc(100vw - 2rem));
+  /* Centrado: el reset global * { margin: 0 } (base.css) anula el
+     margin: auto del UA que centra <dialog>. Sin esto el modal
+     aparecería pegado a la esquina superior izquierda. */
+  margin: auto;
+  padding: 0;
+  background-color: var(--color-tarjeta);
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-4);
+  overflow: hidden;
+}
+
+/* Fondo semitransparente detrás del modal */
+.modal::backdrop {
+  background-color: rgba(8, 14, 22, 0.65);
+  backdrop-filter: blur(3px);
+}
+
+/* Cuerpo desplazable del modal: con pantallas bajas el detalle no
+   cabe y debe poder leerse; el <dialog> mantiene overflow:hidden
+   (recorta a las esquinas redondeadas) y el botón "Cerrar", que
+   vive fuera de este contenedor, no se desplaza con el contenido. */
+.modal__cuerpo {
+  max-height: calc(100vh - 6px - 2em);
+  overflow-y: auto;
+  overscroll-behavior: contain; /* el scroll no "rebota" en la página */
+}
+
+.modal__imagen {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+}
+
+.modal__cerrar {
+  position: absolute;
+  top: var(--esp-3);
+  right: var(--esp-3);
+  z-index: 1; /* por encima del cuerpo desplazable */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px; /* objetivo táctil mínimo */
+  padding: 0.5em 1em;
+  background-color: var(--color-boton-primario);
+  color: var(--color-boton-texto);
+  border: none;
+  border-radius: var(--radio-pill);
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--sombra-2);
+  transition: background-color var(--transicion-rapida);
+}
+
+.modal__cerrar:hover {
+  background-color: var(--color-boton-primario-hover);
+}
+
+/* El contenido textual del modal lleva su propio padding */
+.modal .etiqueta,
+.modal__titulo,
+.modal__descripcion,
+.modal__lista {
+  margin-left: var(--esp-6);
+  margin-right: var(--esp-6);
+}
+
+.modal .etiqueta {
+  margin-top: var(--esp-5);
+}
+
+.modal__titulo {
+  margin-top: var(--esp-2);
+  font-size: var(--texto-xl);
+}
+
+.modal__descripcion {
+  margin-top: var(--esp-3);
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.modal__lista {
+  display: grid;
+  gap: var(--esp-2);
+  margin-top: var(--esp-4);
+  margin-bottom: var(--esp-6);
+  padding: 0;
+  list-style: none;
+  font-size: var(--texto-sm);
+  color: var(--color-texto);
+}
+
+.modal__lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-2);
+}
+
+.modal__lista li::before {
+  content: "✓";
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--color-whatsapp);
+}
+
+/* ------------------------------------------------------------
+   MARCA DE DATOS DE EJEMPLO [REEMPLAZAR]
+   Envuelve cualquier dato que debe sustituirse por información
+   real antes de publicar (precios, testimonios, enlaces, cifras).
+   Para quitar la marca del sitio: eliminar la clase "reemplazar"
+   o el <span> que la envuelve.
+   ------------------------------------------------------------ */
+.reemplazar {
+  /* Tinte al 16 % (antes 22 %): en modo oscuro el texto suave sobre
+     el tinte caía a 4,44:1 en las tarjetas. Con 16 % el peor caso es
+     5,2:1 y se mantiene el resaltado (fondo + borde discontinuo +
+     píldora). El color del texto NO se fuerza: se hereda, para que
+     siga funcionando sobre fondos claros y oscuros. */
+  background-color: color-mix(in srgb, var(--color-acento) 16%, transparent);
+  outline: 1px dashed var(--color-acento-texto);
+  outline-offset: 1px;
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+/* La etiqueta es una píldora con fondo acento sólido + texto oscuro:
+   par AA verificado en ambos modos (6.4:1 claro / 7.5:1 oscuro),
+   independientemente del fondo sobre el que caiga la marca. */
+.reemplazar::before {
+  content: "[REEMPLAZAR]";
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-texto-sobre-acento);
+  background-color: var(--color-acento);
+  border-radius: var(--radio-pill);
+  padding: 0.15em 0.55em;
+  vertical-align: 0.3em;
+  margin-right: 0.35em;
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE (mobile-first): a partir de 768px se recuperan los
+   valores de escritorio del hero (los CTAs dejan de ir a todo el
+   ancho y los micro-beneficios pasan a fila).
+   ------------------------------------------------------------ */
+@media (min-width: 768px) {
+  .hero__acciones .btn {
+    width: auto;
+  }
+
+  .hero__datos {
+    flex-direction: row;
+    gap: var(--esp-3) var(--esp-5);
+  }
+}
+
+/* ------------------------------------------------------------
+   ANIMACIONES DE ENTRADA AL SCROLL (Etapa 6)
+   ------------------------------------------------------------
+   Estas reglas solo actúan sobre elementos con [data-animar], un
+   atributo que SOLO añade js/animaciones.js (y retira al terminar):
+   - Si JavaScript falla o está desactivado, ningún elemento tiene el
+     atributo y el contenido se ve completo desde el principio.
+   - Con prefers-reduced-motion, el módulo no añade el atributo; la
+     regla de refuerzo de abajo garantiza el estado visible.
+   - JS retira [data-animar] al terminar cada animación (una sola
+     vez), devolviendo el elemento a su CSS normal (hover/active).
+   Se animan únicamente opacity y transform (sin reflows).
+   No se usa una clase en <html> a propósito: añadirla invalidaba el
+   estilo de toda la página y encarecía la carga (Etapa 11).
+   ------------------------------------------------------------ */
+[data-animar]:not(.es-visible) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+[data-animar].es-visible {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--transicion-entrada),
+    transform var(--transicion-entrada);
+}
+
+/* Refuerzo: con movimiento reducido nunca queda nada oculto,
+   aunque la lógica de JS cambiara en el futuro. */
+@media (prefers-reduced-motion: reduce) {
+  [data-animar] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ------------------------------------------------------------
+   FILTRO DEL PORTAFOLIO (Etapa 7)
+   Van DESPUÉS de las animaciones de entrada para que el estado
+   elegido por el usuario gane en la cascada. Solo se animan
+   opacity y transform; con prefers-reduced-motion la guarda
+   universal de base.css anula los tiempos y js/filtros.js
+   alterna las clases sin transiciones.
+   ------------------------------------------------------------ */
+
+/* Añade opacity a la transición base de .tarjeta (que ya lleva
+   transform, box-shadow y border-color): sin esto, sobrescribiría
+   la transición de hover de las tarjetas de proyecto. */
+.tarjeta--proyecto {
+  transition:
+    opacity var(--transicion-rapida),
+    transform var(--transicion),
+    box-shadow var(--transicion),
+    border-color var(--transicion);
+}
+
+/* Fila de botones de categoría (mobile-first: se envuelven) */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin-top: var(--esp-5);
+}
+
+.filtro {
+  min-height: 44px; /* objetivo táctil mínimo */
+  padding: 0.5em 1.2em;
+  background-color: transparent;
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-pill);
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color var(--transicion-rapida),
+    color var(--transicion-rapida),
+    border-color var(--transicion-rapida),
+    transform var(--transicion-rapida);
+}
+
+.filtro:hover {
+  background-color: var(--color-fondo-suave);
+}
+
+/* Retroalimentación inmediata al mantener pulsado (ratón/dedo) */
+.filtro:active {
+  transform: translateY(1px);
+}
+
+/* Categoría seleccionada: mismo par de tokens que .btn--primario
+   (contraste AA verificado en claro y oscuro). aria-pressed hace
+   el estado legible también para lectores de pantalla. */
+.filtro[aria-pressed="true"] {
+  background-color: var(--color-boton-primario);
+  border-color: var(--color-boton-primario);
+  color: var(--color-boton-texto);
+}
+
+/* Tarjeta fuera del filtro: display la saca del flujo de la rejilla */
+.tarjeta--proyecto.filtro-oculta {
+  display: none;
+}
+
+/* Salida: fundido con opacity (140 ms = --transicion-rapida) */
+.tarjeta--proyecto.filtro-saliendo {
+  opacity: 0;
+}
+
+/* Entrada: keyframes gana a la transición de opacity durante los
+   140 ms, incluso si la tarjeta arrancó oculta por display:none */
+@keyframes filtro-entrada {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.tarjeta--proyecto.filtro-entrando {
+  animation: filtro-entrada var(--transicion-rapida) ease;
+}
+
+/* ------------------------------------------------------------
+   BOTÓN "VOLER ARRIBA" (Etapa 7, creado por js/volver-arriba.js)
+   Izquierda inferior para no chocar con el flotante de WhatsApp
+   (derecha). visibility:hidden lo saca del orden de tabulación
+   cuando está oculto; el retardo conserva el fundido de salida.
+   ------------------------------------------------------------ */
+.volver-arriba {
+  position: fixed;
+  left: var(--esp-4);
+  bottom: calc(var(--esp-4) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-whatsapp);
+  min-height: 44px; /* objetivo táctil mínimo */
+  padding: 0.7em 1.1em;
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--color-tarjeta);
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-pill);
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--sombra-3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity var(--transicion),
+    transform var(--transicion),
+    visibility 0s linear var(--transicion);
+}
+
+.volver-arriba.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--transicion),
+    transform var(--transicion),
+    visibility 0s;
+}
+
+.volver-arriba:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-borde-fuerte);
+  box-shadow: var(--sombra-4);
+}

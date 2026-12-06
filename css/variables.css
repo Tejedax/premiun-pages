@@ -1,0 +1,205 @@
+/* ============================================================
+   variables.css — ÚNICO ARCHIVO DE TOKENS DEL SITIO
+   ------------------------------------------------------------
+   Cambiar la marca = editar solo este archivo.
+   Contiene: fuentes auto-alojadas (font-display: swap),
+   paleta de colores (modo claro + modo oscuro automático),
+   escala tipográfica fluida, espaciado, radios, sombras,
+   transiciones y capas (z-index).
+
+   El modo oscuro se activa solo según el sistema operativo
+   (prefers-color-scheme). No requiere JavaScript.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. FUENTES AUTO-ALOJADAS (sin peticiones a CDNs externos)
+   Inter: variable (un solo archivo cubre 400/600/700)
+   Sora: títulos (peso 700)
+   font-display: swap → el texto se muestra con la fuente del
+   sistema mientras descarga, evitando texto invisible (FOIT).
+   ------------------------------------------------------------ */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  /* Variable limitada a 400-700: el sitio solo usa esos pesos, y
+     acotar el eje reduce el archivo un 58 % (Etapa 11).
+     Se regenera con herramientas/build.ps1. */
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../assets/fonts/inter-variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Sora";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/sora-700.woff2") format("woff2");
+}
+
+/* ------------------------------------------------------------
+   2. MODO CLARO (valores por defecto)
+   ------------------------------------------------------------ */
+:root {
+  color-scheme: light dark;    /* Controls form controls + scrollbar */
+
+  /* --- Colores: superficies --- */
+  --color-fondo: #ffffff;
+  --color-fondo-suave: #f4f7fb;     /* Secciones alternas */
+  --color-fondo-encima: rgba(255, 255, 255, 0.96); /* Header translúcido */
+
+  /* --- Colores: texto (contraste WCAG AA verificado) --- */
+  --color-texto: #1c2733;           /* 15.1:1 sobre blanco */
+  --color-texto-suave: #4a5a6b;     /* 7:1 sobre blanco (subtítulos) */
+
+  /* --- Colores: marca --- */
+  --color-primario: #123b63;        /* Azul profundo: 11.5:1 con blanco */
+  --color-primario-claro: #1e5a92;  /* Enlaces: 7.2:1 sobre blanco */
+  --color-primario-hover: #0d2c4b;
+  --color-acento: #ffb400;          /* Dorado: solo sobre fondos oscuros */
+  --color-acento-texto: #7a5200;    /* Dorado legible sobre claro: 6.4:1 */
+
+  /* --- Colores: acciones --- */
+  --color-boton-texto: #ffffff;
+  --color-boton-primario: #123b63;
+  --color-boton-primario-hover: #0d2c4b;
+  --color-boton-secundario-texto: #123b63;
+  --color-boton-secundario-borde: #123b63;
+  --color-whatsapp: #0b6e4f;        /* Verde AA con texto blanco: 6.3:1 */
+  --color-whatsapp-hover: #095c42;
+  --color-texto-sobre-acento: #123b63; /* Texto sobre badges dorados: 6.4:1 */
+
+  /* --- Colores: superficies de componentes --- */
+  --color-tarjeta: #ffffff;         /* Fondo de tarjetas */
+  --color-campo: #ffffff;           /* Fondo de campos de formulario */
+
+  /* --- Colores: bordes y estados --- */
+  --color-borde: #d5dee7;
+  --color-borde-fuerte: #6b7c8d;    /* 4.3:1: borde visible de campos (WCAG 1.4.11) */
+  --color-foco: #b06f00;            /* Anillo de foco AA sobre claro */
+
+  /* Estados de formulario (Etapa 8) */
+  --color-error: #b3261e;           /* 6.6:1 sobre blanco */
+  --color-exito: #0b6e4f;           /* 6.3:1 sobre blanco */
+
+  /* --- Colores: pie y banda de confianza --- */
+  --color-oscuro: #123b63;          /* Fondo oscuro de marca */
+  --color-oscuro-texto: #e8eef5;    /* 10.4:1 sobre --color-oscuro */
+  --color-oscuro-texto-suave: #b9c9da; /* 6.6:1 sobre --color-oscuro */
+
+  /* --- Tipografía ---
+     2 familias máximo: Sora (títulos) + Inter (todo lo demás) */
+  --fuente-titulo: "Sora", "Segoe UI", system-ui, sans-serif;
+  --fuente-texto: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Escala tipográfica fluida (clamp: mín · preferido · máx) */
+  --texto-xs: clamp(0.78rem, 0.76rem + 0.1vw, 0.85rem);
+  --texto-sm: clamp(0.88rem, 0.85rem + 0.15vw, 0.95rem);
+  --texto-base: clamp(1rem, 0.97rem + 0.15vw, 1.06rem);
+  --texto-lg: clamp(1.1rem, 1.05rem + 0.25vw, 1.25rem);
+  --texto-xl: clamp(1.3rem, 1.2rem + 0.5vw, 1.6rem);
+  --texto-2xl: clamp(1.6rem, 1.4rem + 1vw, 2.1rem);
+  --texto-3xl: clamp(2.1rem, 1.7rem + 1.8vw, 3.1rem);
+
+  /* Interlineado y ancho de línea */
+  --interlineado: 1.6;
+  --interlineado-titulo: 1.15;
+  --ancho-linea: 65ch;
+
+  /* --- Escala de espaciado (base 4px) --- */
+  --esp-1: 0.25rem;   /* 4px */
+  --esp-2: 0.5rem;    /* 8px */
+  --esp-3: 0.75rem;   /* 12px */
+  --esp-4: 1rem;      /* 16px */
+  --esp-5: 1.5rem;    /* 24px */
+  --esp-6: 2rem;      /* 32px */
+  --esp-7: 3rem;      /* 48px */
+  --esp-8: 4rem;      /* 64px */
+  --esp-9: 6rem;      /* 96px */
+
+  /* --- Radios de borde --- */
+  --radio-sm: 6px;
+  --radio: 12px;
+  --radio-lg: 18px;
+  --radio-xl: 26px;
+  --radio-pill: 999px;             /* Botones tipo píldora */
+
+  /* --- Sombras --- */
+  --sombra-1: 0 1px 2px rgba(18, 59, 99, 0.06);
+  --sombra-2: 0 4px 16px rgba(18, 59, 99, 0.08);
+  --sombra-3: 0 10px 30px rgba(18, 59, 99, 0.14);
+  --sombra-4: 0 18px 50px rgba(18, 59, 99, 0.22);
+
+  /* --- Transiciones --- */
+  --transicion-rapida: 140ms ease;
+  --transicion: 220ms ease;
+  --transicion-lenta: 380ms ease;
+  --transicion-entrada: 550ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* --- Capas (z-index) --- */
+  --z-header: 100;
+  --z-whatsapp: 90;
+  --z-skip: 200;
+
+  /* --- Medidas globales --- */
+  --max-ancho: 1120px;
+  --header-alto: 72px;
+}
+
+/* ------------------------------------------------------------
+   3. MODO OSCURO (automático si el sistema está en oscuro)
+   Solo se reasignan valores: ningún componente cambia de código.
+   ------------------------------------------------------------ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Superficies */
+    --color-fondo: #10161d;
+    --color-fondo-suave: #161e27;
+    --color-fondo-encima: rgba(16, 22, 29, 0.96);
+
+    /* Texto: 14.5:1 y 7.4:1 sobre el fondo oscuro */
+    --color-texto: #e6edf4;
+    --color-texto-suave: #a7b6c5;
+
+    /* Marca */
+    --color-primario: #85b8e8;      /* Azul claro: 7.5:1 sobre fondo oscuro */
+    --color-primario-claro: #a9cff5;
+    --color-primario-hover: #b8dbff;
+    --color-acento: #ffc94d;
+    --color-acento-texto: #ffc94d;   /* 10.8:1 sobre fondo oscuro */
+
+    /* Acciones */
+    --color-boton-texto: #08111a;
+    --color-boton-primario: #85b8e8;
+    --color-boton-primario-hover: #a9cff5;
+    --color-boton-secundario-texto: #a9cff5;
+    --color-boton-secundario-borde: #85b8e8;
+    --color-whatsapp: #0e8058;       /* 4.9:1 con blanco + 3.7:1 vs fondo */
+    --color-whatsapp-hover: #0b7553;
+    --color-texto-sobre-acento: #123b63;
+
+    /* Superficies de componentes (tarjetas y campos) */
+    --color-tarjeta: #1a232e;
+    --color-campo: #0d131a;
+
+    /* Bordes y foco */
+    --color-borde: #2a3543;
+    --color-borde-fuerte: #55677a;
+    --color-foco: #ffc94d;
+
+    /* Estados de formulario (Etapa 8) */
+    --color-error: #ff9d94;         /* 9.1:1 sobre fondo oscuro */
+    --color-exito: #63d6a0;         /* 10:1 sobre fondo oscuro */
+
+    /* Banda oscura y pie: se mantienen oscuros en ambos modos */
+    --color-oscuro: #0b1219;
+    --color-oscuro-texto: #e8eef5;
+    --color-oscuro-texto-suave: #b9c9da;
+
+    /* Sombras más profundas en fondo oscuro */
+    --sombra-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --sombra-2: 0 4px 16px rgba(0, 0, 0, 0.45);
+    --sombra-3: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --sombra-4: 0 18px 50px rgba(0, 0, 0, 0.6);
+  }
+}

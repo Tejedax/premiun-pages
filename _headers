@@ -1,0 +1,27 @@
+# _headers — cabeceras de caché y seguridad (Etapa 11)
+# Formato compatible con Netlify y Cloudflare Pages: se lee solo, sin
+# configuración adicional. En Apache/Nginx usa las equivalencias del README.
+# GitHub Pages NO lee este archivo: allí las cabeceras las gestiona GitHub.
+#
+# Regla general: el HTML se revalida siempre (así un cambio se ve al
+# instante); los estáticos se guardan en caché una semana. Si algún día
+# publicas con nombres con hash (estilos.abc123.css), puedes subir los
+# estáticos a 1 año con "immutable".
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Cache-Control: public, max-age=0, must-revalidate
+
+/css/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/js/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/assets/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+# La compresión (gzip/Brotli) la aplican Netlify y Cloudflare Pages
+# automáticamente a HTML, CSS, JS, SVG y fuentes.

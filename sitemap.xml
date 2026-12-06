@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sitemap de Premiun Pages [PENDIENTE: URL de GitHub Pages].
+     Cuando esté publicada, reemplaza https://premiunpages.com/ por la
+     URL real (incluido el subdirectorio del repositorio, si aplica).
+     gracias.html queda fuera a propósito (noindex: es la página
+     de confirmación tras enviar el formulario). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://premiunpages.com/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://premiunpages.com/aviso-de-privacidad.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+</urlset>

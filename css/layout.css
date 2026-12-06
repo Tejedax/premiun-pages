@@ -1,0 +1,446 @@
+/* ============================================================
+   layout.css — Estructura general: contenedor, header, secciones, footer
+   En la Etapa 3 se completa el sistema responsivo (360 / 768 / 1280).
+   ============================================================ */
+
+/* --- Contenedor central --- */
+.contenedor {
+  width: min(100% - 2rem, var(--max-ancho));
+  margin-inline: auto;
+}
+
+/* --- Secciones --- */
+.seccion {
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+
+.seccion__cabecera {
+  max-width: 46rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.seccion__cabecera p {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-lg);
+  margin-top: var(--esp-3);
+}
+
+/* Sección con fondo alternado para dar ritmo visual */
+.seccion--destacada {
+  background-color: var(--color-fondo-suave);
+}
+
+/* Banda oscura de confianza (indicadores) */
+.seccion--confianza {
+  background-color: var(--color-oscuro);
+  padding-block: var(--esp-6);
+}
+
+/* --- Header fijo --- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background-color: var(--color-fondo-encima);
+  border-bottom: 1px solid var(--color-borde);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* --- Compensación del header fijo al saltar a un ancla (Etapa 6) ---
+   Se usa scroll-margin-top sobre el destino (no scroll-padding-top
+   en <html>: ambas propiedades se sumarían). El alto de la cabecera
+   cambia con el tamaño del texto (zoom 200 %), así que NO se fija
+   en px: js/navegacion.js mide la cabecera y actualiza la variable
+   --alto-cabecera (con ResizeObserver). Los valores de aquí son
+   el respaldo sin JS en rem (escala con el tamaño de texto:
+   200 % duplica la reserva y el destino sigue visible).
+   WCAG 2.4.12: el destino enfocado no queda tapado. */
+:root {
+  --alto-cabecera: 4.3125rem; /* 69px a 16px; escala con el texto */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --alto-cabecera: 7.5625rem; /* 121px: cabecera de 2 filas */
+  }
+}
+
+@media (min-width: 1120px) {
+  :root {
+    --alto-cabecera: 4.3125rem; /* vuelve a 1 fila (69px) */
+  }
+}
+
+main[id],
+section[id] {
+  scroll-margin-top: calc(var(--alto-cabecera) + 16px);
+}
+
+/* --- Barra de progreso de lectura (Etapa 6) ---
+   La crea y actualiza js/animaciones.js. Solo usa transform
+   (scaleX): no altera el layout ni produce desbordes. Va justo
+   sobre la cabecera (z-header + 1) y por debajo del enlace de
+   salto (z-skip). Con movimiento reducido, base.css deja su
+   transición en ~0 y la barra salta sin animación. */
+.barra-progreso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: calc(var(--z-header) + 1);
+  background: linear-gradient(90deg, var(--color-primario), var(--color-primario-claro));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  transition: transform 120ms linear;
+}
+
+.header__contenido {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem; /* mínimo: en 320px caben logo + botón en una fila */
+  flex-wrap: wrap;
+  padding-block: 0.75rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* objetivo táctil mínimo */
+}
+
+.logo img {
+  height: 36px; /* móvil: deja logo + hamburguesa en una fila a 320px */
+  width: auto;
+}
+
+@media (min-width: 768px) {
+  .logo img {
+    height: 40px;
+  }
+}
+
+/* --- Navegación (mobile-first) ---
+   Base = móvil: botón hamburguesa visible y panel desplegable
+   oculto bajo la cabecera. Con min-width el menú se muestra
+   inline y el botón desaparece. */
+.nav {
+  display: none; /* panel cerrado por defecto */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--esp-2);
+  padding: var(--esp-3) clamp(1rem, 4vw, 1.5rem) var(--esp-4);
+  background-color: var(--color-fondo); /* sólido: el panel no debe transparentar el contenido */
+  border-bottom: 1px solid var(--color-borde);
+  box-shadow: var(--sombra-3);
+}
+
+.nav.is-abierto {
+  display: flex;
+}
+
+.nav__lista {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav__lista a {
+  display: flex;
+  align-items: center;
+  min-height: 44px; /* objetivo táctil mínimo (WCAG 2.5.5) */
+  padding-inline: 0.25rem;
+  border-radius: var(--radio-sm);
+  color: var(--color-texto);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.nav__lista a:hover {
+  color: var(--color-primario-claro);
+}
+
+/* Sección activa según el scroll (Etapa 6): color + subrayado,
+   para no comunicar el estado solo por color (WCAG 1.4.1).
+   El color es el mismo del hover (ya verificado en AA claro/oscuro). */
+.nav__lista a.is-activo {
+  color: var(--color-primario-claro);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* Botón hamburguesa: solo móvil, 44×44 mínimo */
+.nav__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 0.7rem;
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radio-pill);
+  background-color: transparent;
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--transicion-rapida), border-color var(--transicion-rapida);
+}
+
+.nav__boton:hover {
+  color: var(--color-primario-claro);
+  border-color: var(--color-primario-claro);
+}
+
+.nav__boton-icono {
+  flex-shrink: 0;
+}
+
+/* El CTA ocupa todo el ancho del panel desplegable */
+.nav__cta {
+  width: 100%;
+  margin-top: var(--esp-2);
+}
+
+/* Tablet (768–1060): menú inline en la segunda fila, sin hamburguesa.
+   display:contents convierte la lista y el CTA en elementos flex
+   directos de la cabecera sin duplicar markup. Las reglas incluyen a
+   .is-abierto para que un estado residual no despliegue el panel. */
+@media (min-width: 768px) {
+  .nav,
+  .nav.is-abierto {
+    display: contents;
+    position: static;
+    inset: auto;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .nav__boton {
+    display: none;
+  }
+
+  .nav__lista {
+    order: 3;
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--esp-4);
+  }
+
+  .nav__cta {
+    order: 2;
+    width: auto;
+    margin-top: 0;
+    margin-left: auto;
+  }
+}
+
+/* Desktop (≥1120): cabecera de una sola fila.
+   El corte se calculó midiendo: la fila única necesita 1056px de
+   contenedor (logo 180 + hueco 8 + menú 868) y el contenedor resta
+   47px de viewport (2rem de padding + barra de scroll), así que
+   1120px deja ~17px de margen. Por debajo, la cabecera de 2 filas
+   (idéntica a la de tablet) sigue siendo válida y sin desbordes. */
+@media (min-width: 1120px) {
+  .nav,
+  .nav.is-abierto {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .nav__lista {
+    order: 0;
+    width: auto;
+    flex-direction: row;
+    gap: 1.25rem;
+  }
+
+  .nav__cta {
+    order: 0;
+    margin-left: 0;
+  }
+}
+
+/* --- Subpáginas sin menú hamburguesa ---
+   aviso-de-privacidad.html, gracias.html y 404.html no cargan
+   js/navegacion.js, así que el enlace "Volver al inicio" debe verse
+   también en móvil. .nav--simple anula el panel desplegable y deja
+   la lista en línea a cualquier ancho. */
+.nav--simple,
+.nav--simple.is-abierto {
+  display: flex;
+  position: static;
+  inset: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.nav--simple .nav__lista {
+  order: 0;
+  width: auto;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.nav--simple .nav__lista a {
+  padding-inline: 0.5rem;
+}
+
+/* --- Pie de página --- */
+.pie {
+  background-color: var(--color-oscuro);
+  color: var(--color-oscuro-texto-suave);
+  /* El padding inferior deja libre la zona del botón flotante de
+     WhatsApp (fijo a 16px del borde y ~49px de alto) para que no
+     tape el enlace de "Aviso de privacidad" al llegar al final. */
+  padding-block:
+    clamp(2.5rem, 5vw, 3.5rem)
+    calc(var(--esp-9) + env(safe-area-inset-bottom, 0px));
+}
+
+.pie a {
+  color: var(--color-oscuro-texto-suave);
+  transition: color var(--transicion-rapida);
+}
+
+.pie a:hover {
+  color: #ffffff;
+}
+
+.pie__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 2rem;
+}
+
+.pie__marca {
+  font-size: var(--texto-lg);
+  font-weight: 700;
+  color: #ffffff;
+  font-family: var(--fuente-titulo);
+}
+
+.pie__marca span {
+  color: var(--color-acento);
+}
+
+.pie__descripcion {
+  margin-top: var(--esp-2);
+  font-size: var(--texto-sm);
+  color: var(--color-oscuro-texto-suave);
+}
+
+.pie__titulo {
+  color: #ffffff;
+  font-family: var(--fuente-titulo);
+  font-size: var(--texto-base);
+  margin-bottom: var(--esp-3);
+}
+
+.pie__lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.pie__lista a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* objetivo táctil mínimo */
+  text-decoration: none;
+}
+
+.pie__legal {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  margin-top: var(--esp-7);
+  padding-top: var(--esp-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: var(--texto-xs);
+  color: var(--color-oscuro-texto-suave);
+}
+
+.pie__legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* objetivo táctil mínimo */
+  text-decoration: underline;
+}
+
+/* El pie legal recupera la fila a partir de tablet */
+@media (min-width: 768px) {
+  .pie__legal {
+    justify-content: space-between;
+    text-align: start;
+  }
+}
+
+/* --- Rejillas de contenido --- */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: var(--esp-5);
+}
+
+/* Portafolio (4 tarjetas): 2×2 desde tablet para que nunca quede
+   una tarjeta huérfana en una tercera columna (a 3 columnas la
+   cuarta fila quedaba sola). Las demás rejillas tienen 3 ítems
+   y conservan auto-fit. */
+@media (min-width: 600px) {
+  #proyectos .rejilla {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.contacto__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--esp-7);
+}
+
+/* --- Contenido de páginas legales / auxiliares --- */
+.contenido-legales h2 {
+  margin-top: var(--esp-6);
+  margin-bottom: var(--esp-2);
+}
+
+.contenido-legales p {
+  color: var(--color-texto-suave);
+  margin-bottom: var(--esp-3);
+}
+
+.contenido-legales__volver {
+  margin-top: var(--esp-7);
+  display: flex;
+  gap: var(--esp-4);
+  flex-wrap: wrap;
+}

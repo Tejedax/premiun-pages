@@ -1,0 +1,13 @@
+# robots.txt de Premiun Pages [PENDIENTE: URL de GitHub Pages]
+User-agent: *
+Allow: /
+
+# Página de confirmación del formulario: no se indexa.
+# El comodín funciona tanto en la raíz como en una subcarpeta de
+# GitHub Pages (usuario.github.io/repositorio/).
+Disallow: /*gracias.html
+
+# Carpeta de build (fuentes originales y plantillas): no es contenido
+Disallow: /*herramientas/
+
+Sitemap: https://premiunpages.com/sitemap.xml

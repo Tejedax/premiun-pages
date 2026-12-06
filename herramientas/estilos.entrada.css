@@ -1,0 +1,6 @@
+﻿/* Entrada de build: esbuild concatena y minifica los 4 archivos
+   en css/estilos.min.css, respetando este orden (cascada). */
+@import "../css/variables.css";
+@import "../css/base.css";
+@import "../css/layout.css";
+@import "../css/componentes.css";

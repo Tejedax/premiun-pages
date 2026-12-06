@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="40" viewBox="0 0 180 40" role="img" aria-label="Premiun Pages">
+  <!-- Marca de Premiun Pages (vectorial: escala sin perder calidad) -->
+  <rect x="0" y="4" width="32" height="32" rx="8" fill="#123b63"/>
+  <path d="M11 27V13h7a5 5 0 0 1 0 10h-4" fill="none" stroke="#ffb400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="42" y="26" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#123b63">Premiun Pages</text>
+</svg>

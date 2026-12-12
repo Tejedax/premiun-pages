@@ -87,9 +87,16 @@ o `https://<usuario>.github.io/` si el repositorio es
 `<usuario>.github.io`. El archivo `.nojekyll` ya está incluido para que
 GitHub Pages sirva el sitio tal cual.
 
-Cuando tengas la URL definitiva, reemplaza `premiunpages.com` en
-`index.html`, `aviso-de-privacidad.html`, `sitemap.xml` y `robots.txt`
-(canonical, Open Graph, JSON-LD y sitemap).
+Esta instancia está publicada en:
+
+```text
+https://tejedax.github.io/premiun-pages/
+```
+
+La URL ya está aplicada en `index.html`, `aviso-de-privacidad.html`,
+`sitemap.xml` y `robots.txt` (canonical, Open Graph, JSON-LD y sitemap). Si
+cambias de dominio, reemplaza `https://tejedax.github.io/premiun-pages/` en
+esos cuatro archivos, con barra final.
 
 Si publicas en **Apache**, añade a `.htaccess`:
 
@@ -124,10 +131,10 @@ location ~* \.html$ { add_header Cache-Control "public, max-age=0, must-revalida
 | Número de WhatsApp | ✅ `+1 809-491-5427`. Se cambia en `data-whatsapp` del `<body>` y en el número visible; el JS actualiza los 7 enlaces |
 | Correo | ✅ `alvintejedax@gmail.com` en `index.html` y en el aviso de privacidad |
 | Precios | ✅ Esencial RD$ 999, Profesional RD$ 1,499 y Negocio RD$ 2,499 en `#paquetes` |
-| Imágenes de proyectos | ⏳ Se usarán cuando existan proyectos reales; las actuales son marcadores y no se muestran |
-| Dominio | ⏳ Pendiente la URL de GitHub Pages; reemplazar `premiunpages.com` en canonical, Open Graph, JSON-LD, `sitemap.xml` y `robots.txt` |
+| Imágenes de proyectos | ✅ Capturas de las dos demos publicadas en `assets/img/proyecto-*.webp` |
+| Dominio | ✅ `https://tejedax.github.io/premiun-pages/` en canonical, Open Graph, JSON-LD, `sitemap.xml` y `robots.txt` |
 | Formspree | ✅ Endpoint `https://formspree.io/f/mzegbkkb` en el atributo `action` del `<form>` |
-| Portafolio | ✅ Estado vacío honesto (“Aún no hay proyectos publicados”) |
+| Portafolio | ✅ Dos demos publicadas (Navaja & Corona y Sazón de Patio), marcadas como demostraciones |
 | Testimonios | ⏳ Sección retirada hasta tener clientes reales que autoricen su cita |
 
 ## Estado del proyecto
@@ -135,16 +142,16 @@ location ~* \.html$ { add_header Cache-Control "public, max-age=0, must-revalida
 - ✅ Etapas 1–10: arquitectura, HTML, CSS, componentes, interacciones,
   formulario, SEO y accesibilidad WCAG 2.2 AA.
 - ✅ Etapa 11: rendimiento (fuentes, CSS/JS minificados, preload, caché).
-- ✅ Etapa 12: regresión completa (109 comprobaciones OK) en Chromium/Edge,
+- ✅ Etapa 12: regresión completa (113 comprobaciones OK) en Chromium/Edge,
   Firefox y WebKit (aproximación a Safari), en móvil y escritorio; enlaces,
   metadatos, imágenes, consola y axe sin errores.
 - ✅ Página 404 propia, con `noindex` y enlaces de recuperación.
 - ✅ Datos comerciales: WhatsApp, correo y precios actualizados.
-- ✅ Portafolio sin datos falsos: muestra un estado vacío honesto.
+- ✅ Portafolio honesto: dos demos publicadas y marcadas como tales, sin clientes inventados.
 - ✅ Testimonios de ejemplo retirados; se añadirán con clientes reales.
 - ✅ Condiciones claras: sin soporte gratuito de 30 días; el cliente publica el sitio en su propio hosting.
-- ⏳ Publicación en GitHub Pages: falta definir la URL definitiva y
-  reemplazarla en canonical/OG/JSON-LD/sitemap/robots.
+- ✅ Publicado en GitHub Pages: `https://tejedax.github.io/premiun-pages/`
+  (URL aplicada en canonical/OG/JSON-LD/sitemap/robots).
 - ✅ Formulario: endpoint de Formspree configurado; falta la prueba real de extremo a extremo tras publicar.
 - ⏳ Analítica: no instalada (decisión del negocio).
 
@@ -180,8 +187,9 @@ npx --prefix C:\Users\user\AppData\Local\Temp\opencode\pw playwright install fir
 ### Añadir proyectos cuando existan
 
 El CSS (`.tarjeta--proyecto`) y `js/filtros.js` siguen preparados. Hay bloques
-listos para copiar en `documentacion/PLANTILLAS-CONTENIDO.md`. Para publicar
-un proyecto real, sustituye el bloque `.portafolio-vacio` por una `.rejilla`
-con tarjetas `.tarjeta--proyecto` (atributo `data-categoria`) y, si quieres el
-detalle ampliado, botones `.enlace-detalle` con `data-proyecto`. Sustituye las
-imágenes de muestra por capturas reales del trabajo y no inventes resultados.
+listos para copiar en `documentacion/PLANTILLAS-CONTENIDO.md`. Para añadir un
+proyecto real, duplica una de las tarjetas de `#proyectos`, actualiza
+`data-categoria` (`landing`, `tienda` o `corporativo`) y cambia la captura y
+el enlace. Si quieres el detalle ampliado, añade un botón `.enlace-detalle`
+con `data-proyecto`. No inventes clientes ni resultados: si es una demo,
+indícalo como en las dos tarjetas actuales.

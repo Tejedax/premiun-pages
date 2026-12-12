@@ -115,9 +115,9 @@
   <!--
     NOTA PARA EDICIÓN:
     Los datos de contacto y los precios ya son reales. La sección de
-    proyectos muestra un estado vacío honesto y los testimonios se han
-    retirado hasta tener clientes reales. Cuando existan, añade sus
-    tarjetas y valoraciones con permiso de cada cliente.
+    proyectos muestra dos demostraciones publicadas, marcadas como
+    tales: las marcas y los datos son ficticios. Los testimonios se
+    han retirado hasta tener clientes reales que autoricen su cita.
   -->
 
   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
@@ -303,25 +303,62 @@
       <div class="contenedor">
         <header class="seccion__cabecera">
           <p class="cejilla">Portafolio</p>
-          <h2>Aún no hay proyectos publicados</h2>
-          <p>El sitio acaba de empezar y prefiero decírtelo con claridad: todavía no tengo trabajos que mostrar. Tu negocio puede ser el primero.</p>
+          <h2>Demostraciones publicadas que puedes recorrer</h2>
+          <p>Dos proyectos de muestra con marcas y datos ficticios, pero con diseño, desarrollo y publicación reales. Ábrelos y navega cada sección como si fueras el cliente.</p>
         </header>
 
-        <!-- Estado vacío honesto. Cuando existan proyectos reales,
-             sustituye este bloque por la rejilla de tarjetas: el CSS
-             .tarjeta--proyecto y js/filtros.js ya están preparados. -->
-        <div class="portafolio-vacio">
-          <svg class="portafolio-vacio__icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 5h16v12H4z"></path>
-            <path d="M8 21h8M12 17v4"></path>
-            <path d="M8 9h8M8 13h5"></path>
-          </svg>
-          <h3>Tu proyecto puede ser el primero</h3>
-          <p>No voy a mostrarte trabajos de ejemplo como si fueran clientes reales. Mientras llegan los primeros proyectos, puedo enseñarte exactamente qué incluye cada paquete y cómo trabajaríamos tu idea.</p>
-          <div class="portafolio-vacio__acciones">
-            <a class="btn btn--primario" href="#paquetes">Ver paquetes</a>
-            <a class="btn btn--whatsapp" href="https://wa.me/18094915427?text=Hola%20Alvin%2C%20quiero%20ser%20el%20primer%20proyecto." target="_blank" rel="noopener">Hablar por WhatsApp</a>
-          </div>
+        <!-- Tarjetas de proyectos. La categoría de cada tarjeta vive en
+             data-categoria (landing, tienda o corporativo) para que
+             js/filtros.js pueda filtrarlas si algún día se añaden más.
+             Las capturas y los enlaces apuntan a sitios publicados. -->
+        <div class="rejilla">
+          <article class="tarjeta tarjeta--proyecto" data-categoria="landing">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="assets/img/proyecto-navaja-corona-400.webp 400w,
+                        assets/img/proyecto-navaja-corona-800.webp 800w"
+                sizes="(min-width: 600px) 50vw, 100vw">
+              <img
+                class="proyecto__imagen"
+                src="assets/img/proyecto-navaja-corona-800.webp"
+                alt="Portada de Navaja &amp; Corona: barbería en Piantini con el titular «Tu estilo, afilado al detalle» y un barbero perfilando a un cliente."
+                width="800"
+                height="500"
+                loading="lazy">
+            </picture>
+
+            <div class="proyecto__cuerpo">
+              <p class="etiqueta">Landing page · Demo</p>
+              <h3>Navaja &amp; Corona Barber Studio</h3>
+              <p class="resultado">Web para una barbería en Santo Domingo: reservas por WhatsApp, carta de servicios con precios, galería, proceso y preguntas frecuentes.</p>
+              <a class="enlace-detalle" href="https://dapper-sundae-6c697e.netlify.app/" target="_blank" rel="noopener" aria-label="Visitar sitio: Navaja &amp; Corona (se abre en una pestaña nueva)">Visitar sitio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="tarjeta tarjeta--proyecto" data-categoria="corporativo">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="assets/img/proyecto-sazon-de-patio-400.webp 400w,
+                        assets/img/proyecto-sazon-de-patio-800.webp 800w"
+                sizes="(min-width: 600px) 50vw, 100vw">
+              <img
+                class="proyecto__imagen"
+                src="assets/img/proyecto-sazon-de-patio-800.webp"
+                alt="Portada de Sazón de Patio: restaurante criollo en la Zona Colonial con el titular «El sabor de casa, servido en el patio» y una foto del patio."
+                width="800"
+                height="500"
+                loading="lazy">
+            </picture>
+
+            <div class="proyecto__cuerpo">
+              <p class="etiqueta">Sitio de restaurante · Demo</p>
+              <h3>Sazón de Patio</h3>
+              <p class="resultado">Web para un restaurante criollo en la Zona Colonial: menú, reservas por WhatsApp, música en vivo, eventos privados y ubicación.</p>
+              <a class="enlace-detalle" href="https://stellar-pudding-100827.netlify.app" target="_blank" rel="noopener" aria-label="Visitar sitio: Sazón de Patio (se abre en una pestaña nueva)">Visitar sitio <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
